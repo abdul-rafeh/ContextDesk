@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements.txt
+      - run: ruff format --check app tests
+      - run: ruff check app tests
+      - run: mypy app
+      - run: pytest
+        env:
+          EMBEDDING_PROVIDER: fake
+          GENERATION_PROVIDER: fake
+      - run: alembic upgrade head --sql >/tmp/contextdesk-upgrade.sql
+      - run: alembic downgrade 202607120008:202607120007 --sql >/tmp/contextdesk-downgrade.sql
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:web
+      - run: npm run build:web
+
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config
+      - run: docker build -f apps/api/Dockerfile -t contextdesk-api:ci .
+      - run: docker build -f apps/web/Dockerfile -t contextdesk-web:ci .

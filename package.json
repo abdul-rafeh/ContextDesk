@@ -1,0 +1,17 @@
+{
+  "name": "contextdesk",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace @contextdesk/web",
+    "build:web": "npm run build --workspace @contextdesk/web",
+    "lint:web": "npm run lint --workspace @contextdesk/web"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
+}

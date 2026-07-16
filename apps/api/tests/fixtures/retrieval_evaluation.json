@@ -1,0 +1,29 @@
+{
+  "description": "Synthetic semantic retrieval regression fixtures. These are not production documents.",
+  "cases": [
+    {
+      "organization": "acme",
+      "query": "How many vacation days do employees receive?",
+      "expected_source_text": "Employees receive 20 paid vacation days per year.",
+      "notes": "Exact policy wording."
+    },
+    {
+      "organization": "acme",
+      "query": "What paid time off is available each year?",
+      "expected_source_text": "Employees receive 20 paid vacation days per year.",
+      "notes": "Paraphrase/synonym case."
+    },
+    {
+      "organization": "acme",
+      "query": "What is the office pet policy?",
+      "expected_source_text": null,
+      "notes": "Unrelated query should be low confidence or empty when thresholded."
+    },
+    {
+      "organization": "globex",
+      "query": "How many vacation days do employees receive?",
+      "expected_source_text": "Employees receive 20 paid vacation days per year.",
+      "notes": "Cross-tenant identical content must remain isolated."
+    }
+  ]
+}
