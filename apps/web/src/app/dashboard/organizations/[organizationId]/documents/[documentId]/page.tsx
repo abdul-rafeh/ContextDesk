@@ -84,7 +84,7 @@ export default async function DocumentContentPage({ params }: DocumentContentPag
         <MetricCard label="Pages" value={content.page_count ?? "N/A"} />
         <MetricCard label="Extractor" value={content.extraction_method} />
       </dl>
-      <section className="mt-6 rounded-md border bg-card shadow-sm">
+      <section className="surface-panel mt-6 rounded-md border">
         <div className="border-b px-5 py-4">
           <h2 className="font-bold">Normalized text preview</h2>
           <p className="mt-1 text-sm text-muted-foreground">

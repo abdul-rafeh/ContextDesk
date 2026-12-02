@@ -68,7 +68,7 @@ export function DocumentEmbeddingsPanel({
   }
 
   return (
-    <section className="mt-8 rounded-md border bg-card p-5 shadow-sm">
+    <section className="surface-panel mt-8 rounded-md border p-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xl font-bold">Embeddings</h2>

@@ -53,11 +53,11 @@ export default function SignUpPage() {
 
   return (
     <main className="app-surface flex min-h-[calc(100vh-4rem)] items-center justify-center px-6 py-10">
-      <section className="w-full max-w-md rounded-md border bg-card p-6 shadow-sm">
+      <section className="surface-panel w-full max-w-md rounded-md border p-6">
         <span className="flex h-11 w-11 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
           <ShieldCheck aria-hidden="true" className="h-5 w-5" />
         </span>
-        <h1 className="mt-5 text-3xl font-bold tracking-tight">Create account</h1>
+        <h1 className="mt-5 text-3xl font-bold">Create account</h1>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Start with a verified user profile, then create or join tenant workspaces.
         </p>

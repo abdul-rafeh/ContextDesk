@@ -222,7 +222,7 @@ function CitationCard({
   citation: GroundedAnswerCitation;
 }) {
   return (
-    <article className="rounded-md border bg-card p-4 shadow-sm">
+    <article className="surface-panel rounded-md border p-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
         <span>[{citation.number}]</span>
         <span>{citation.document_name}</span>
@@ -245,10 +245,8 @@ function CitationCard({
 
 function MetaTile({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-md border bg-card px-3 py-2 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-        {label}
-      </p>
+    <div className="surface-panel rounded-md border px-3 py-2">
+      <p className="text-xs font-semibold uppercase text-muted-foreground">{label}</p>
       <p className="mt-1 truncate font-bold">{value}</p>
     </div>
   );

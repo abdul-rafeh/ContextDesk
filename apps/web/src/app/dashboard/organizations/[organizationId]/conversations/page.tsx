@@ -52,7 +52,7 @@ export default async function ConversationsPage({ params }: ConversationsPagePro
         description="Persist grounded question-answer threads for this organization. Conversations are shared across organization members."
         actions={<NewConversationButton organizationId={organizationId} />}
       />
-      <section className="mt-6 rounded-md border bg-card shadow-sm">
+      <section className="surface-panel mt-6 overflow-hidden rounded-md border">
         {page.conversations.length ? (
           <div className="divide-y">
             {page.conversations.map((conversation) => (

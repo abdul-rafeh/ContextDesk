@@ -261,41 +261,41 @@ export function DocumentManager({
                 Ask
               </Link>
             </Button>
-          <Button asChild type="button" variant="outline">
-            <Link href={`/dashboard/organizations/${organizationId}/search` as Route}>
-              <Search className="h-4 w-4" />
-              Semantic search
-            </Link>
-          </Button>
-          <input
-            ref={inputRef}
-            type="file"
-            accept={ACCEPTED_EXTENSIONS.join(",")}
-            className="hidden"
-            onChange={handleFileChange}
-          />
-          <Button
-            type="button"
-            onClick={() => inputRef.current?.click()}
-            disabled={isUploading}
-          >
-            {isUploading ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Upload className="h-4 w-4" />
-            )}
-            Upload
-          </Button>
-          <Button type="button" variant="outline" onClick={() => router.refresh()}>
-            <RefreshCw className="h-4 w-4" />
-            Refresh
-          </Button>
+            <Button asChild type="button" variant="outline">
+              <Link href={`/dashboard/organizations/${organizationId}/search` as Route}>
+                <Search className="h-4 w-4" />
+                Semantic search
+              </Link>
+            </Button>
+            <input
+              ref={inputRef}
+              type="file"
+              accept={ACCEPTED_EXTENSIONS.join(",")}
+              className="hidden"
+              onChange={handleFileChange}
+            />
+            <Button
+              type="button"
+              onClick={() => inputRef.current?.click()}
+              disabled={isUploading}
+            >
+              {isUploading ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Upload className="h-4 w-4" />
+              )}
+              Upload
+            </Button>
+            <Button type="button" variant="outline" onClick={() => router.refresh()}>
+              <RefreshCw className="h-4 w-4" />
+              Refresh
+            </Button>
           </>
         }
       />
 
       {message ? (
-        <div className="mt-4 rounded-md border bg-card px-4 py-3 text-sm font-medium text-muted-foreground shadow-sm">
+        <div className="surface-panel mt-4 rounded-md border px-4 py-3 text-sm font-medium text-muted-foreground">
           {message}
         </div>
       ) : null}
@@ -306,10 +306,10 @@ export function DocumentManager({
         <MetricCard label="In progress" value={processingCount} detail="Processing or chunking now" />
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-md border bg-card shadow-sm">
+      <div className="surface-panel mt-6 overflow-hidden rounded-md border">
         {documents.length ? (
           <div className="divide-y">
-            <div className="hidden grid-cols-[minmax(0,1fr)_180px_150px_180px] gap-4 bg-muted/60 px-4 py-3 text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground md:grid">
+            <div className="hidden grid-cols-[minmax(0,1fr)_180px_150px_180px] gap-4 bg-muted/60 px-4 py-3 text-xs font-bold uppercase text-muted-foreground md:grid">
               <span>Document</span>
               <span>Status</span>
               <span>Created</span>
@@ -329,6 +329,29 @@ export function DocumentManager({
                     <p className="mt-1 text-sm text-muted-foreground">
                       {document.file_extension.toUpperCase()} / {formatSize(document.size_bytes)}
                     </p>
+                    <div className="mt-3 h-1.5 w-full max-w-xs overflow-hidden rounded-sm bg-muted">
+                      <div
+                        className={`h-full rounded-sm ${
+                          document.status === "ready_for_embedding"
+                            ? "bg-primary"
+                            : isProcessingStatus(document.status)
+                              ? "bg-sky-500"
+                              : document.status.includes("failed")
+                                ? "bg-destructive"
+                                : "bg-amber-500"
+                        }`}
+                        style={{
+                          width:
+                            document.status === "ready_for_embedding"
+                              ? "100%"
+                              : isProcessingStatus(document.status)
+                                ? "66%"
+                                : document.status.includes("failed")
+                                  ? "42%"
+                                  : "28%",
+                        }}
+                      />
+                    </div>
                     {document.failure_reason ? (
                       <p className="mt-1 text-sm text-destructive">{document.failure_reason}</p>
                     ) : null}

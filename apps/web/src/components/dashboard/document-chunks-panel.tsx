@@ -60,7 +60,7 @@ export function DocumentChunksPanel({
   }
 
   return (
-    <section className="mt-8 rounded-md border bg-card shadow-sm">
+    <section className="surface-panel mt-8 rounded-md border">
       <div className="flex flex-col gap-4 border-b px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xl font-bold">Chunks</h2>
@@ -96,7 +96,7 @@ export function DocumentChunksPanel({
             </article>
           ))
         ) : (
-          <p className="rounded-md border bg-card p-4 text-sm text-muted-foreground">
+          <p className="rounded-md border bg-background p-4 text-sm text-muted-foreground">
             No chunks have been created for this document yet.
           </p>
         )}

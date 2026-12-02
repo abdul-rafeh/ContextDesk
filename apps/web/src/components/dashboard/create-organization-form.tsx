@@ -1,7 +1,8 @@
 "use client";
 
-import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Building2, Plus } from "lucide-react";
+import { FormEvent, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { apiRequestWithAccessToken } from "@/lib/api";
@@ -60,10 +61,15 @@ export function CreateOrganizationForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 rounded-md border bg-card p-5 shadow-sm">
-      <div>
-        <h2 className="text-lg font-bold">Create organization</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Add a tenant workspace for a company or team.</p>
+    <form onSubmit={onSubmit} className="surface-panel grid gap-4 rounded-md border p-5">
+      <div className="flex items-center gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
+          <Building2 className="h-5 w-5" />
+        </span>
+        <div>
+          <h2 className="text-lg font-bold">Create organization</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Add a tenant workspace.</p>
+        </div>
       </div>
       <label className="grid gap-2 text-sm font-medium">
         Organization name
@@ -85,6 +91,7 @@ export function CreateOrganizationForm() {
       </label>
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       <Button type="submit" disabled={loading}>
+        <Plus className="h-4 w-4" />
         {loading ? "Creating..." : "Create organization"}
       </Button>
     </form>

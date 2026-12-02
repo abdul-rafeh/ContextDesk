@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { RotateCcw, Send } from "lucide-react";
+import { Bot, FileText, RotateCcw, Send, ShieldCheck, UserRound } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -103,12 +103,17 @@ export function ConversationChat({
 
   return (
     <div className="grid min-h-[calc(100vh-9rem)] gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <section className="flex min-h-[640px] flex-col rounded-md border bg-card shadow-sm">
+      <section className="surface-panel flex min-h-[640px] flex-col rounded-md border">
         <div className="border-b px-5 py-4">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
-            {organizationName}
-          </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight">{conversation.title}</h1>
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase text-primary">{organizationName}</p>
+              <h1 className="mt-1 text-2xl font-bold">{conversation.title}</h1>
+            </div>
+            <span className="rounded-sm bg-emerald-50 px-2 py-1 text-xs font-bold capitalize text-emerald-700 ring-1 ring-emerald-200">
+              {conversation.status}
+            </span>
+          </div>
         </div>
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
           {messages.length ? (
@@ -159,8 +164,11 @@ export function ConversationChat({
       </section>
 
       <aside className="space-y-4">
-        <div className="rounded-md border bg-card p-4 shadow-sm">
-          <h2 className="font-bold">Conversation policy</h2>
+        <div className="surface-panel rounded-md border p-4">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="h-5 w-5 text-primary" />
+            <h2 className="font-bold">Conversation policy</h2>
+          </div>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             History helps interpret follow-ups, but every factual answer still requires current
             retrieved sources and validated citations.
@@ -190,12 +198,17 @@ function MessageBubble({
   const isUser = message.role === "user";
   return (
     <article className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
+      {!isUser ? (
+        <span className="mr-3 mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-foreground text-background">
+          <Bot className="h-5 w-5" />
+        </span>
+      ) : null}
       <div
-        className={`max-w-3xl rounded-md border p-4 text-sm leading-6 shadow-sm ${
-          isUser ? "bg-primary text-primary-foreground" : "bg-background"
+        className={`max-w-3xl rounded-md border p-4 text-sm leading-6 ${
+          isUser ? "bg-primary text-primary-foreground shadow-sm" : "bg-background shadow-sm"
         }`}
       >
-        <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] opacity-80">
+        <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase opacity-80">
           <span>{isUser ? "You" : "Assistant"}</span>
           <span>{message.status}</span>
         </div>
@@ -218,7 +231,7 @@ function MessageBubble({
             {message.citations.map((citation) => (
               <div key={citation.id} className="rounded-md border bg-card p-3 text-foreground">
                 <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                  <span>[{citation.source_number}]</span>
+                  <span className="font-bold text-primary">[{citation.source_number}]</span>
                   <span>{citation.document_name_snapshot}</span>
                   <span>Similarity: {citation.similarity.toFixed(3)}</span>
                 </div>
@@ -231,6 +244,7 @@ function MessageBubble({
                       `/dashboard/organizations/${organizationId}/documents/${citation.document_id}` as Route
                     }
                   >
+                    <FileText className="h-4 w-4" />
                     Open document
                   </Link>
                 </Button>
@@ -239,6 +253,11 @@ function MessageBubble({
           </div>
         ) : null}
       </div>
+      {isUser ? (
+        <span className="ml-3 mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
+          <UserRound className="h-5 w-5" />
+        </span>
+      ) : null}
     </article>
   );
 }
